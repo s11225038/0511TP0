@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>上銀科技(HIWIN) - 國際策略管理期末專案</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        body { background-color: #0f172a; color: #cbd5e1; } /* 深邃的 Slate-900 背景 */
+        
+        /* 翻轉卡片動畫 */
+        .perspective-1000 { perspective: 1000px; }
+        .transform-style-3d { transform-style: preserve-3d; }
+        .backface-hidden { backface-visibility: hidden; }
+        .rotate-y-180 { transform: rotateY(180deg); }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        
+        /* 自訂科技感強調色 */
+        .text-accent { color: #22d3ee; } /* Cyan-400 */
+        .bg-accent { background-color: #22d3ee; }
+        .border-accent { border-color: #22d3ee; }
+        
+        /* 隱藏捲軸但可捲動 */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="font-sans antialiased flex" id="body">
+
+    <!-- 手機版選單按鈕 -->
+    <button onclick="toggleSidebar()" class="md:hidden fixed top-4 left-4 z-[60] p-3 bg-slate-800 text-cyan-400 rounded-lg shadow-lg border border-slate-700">
+        <i class="fas fa-bars text-xl"></i>
+    </button>
+
+    <!-- 左側導覽列 (Sidebar) -->
+    <nav id="sidebar" class="fixed left-0 top-0 w-64 h-full bg-slate-800 border-r border-slate-700 shadow-2xl z-50 transform -translate-x-full md:translate-x-0 transition-transform duration-300 flex flex-col justify-between">
+        
+        <div class="p-6">
+            <!-- Logo 區塊 -->
+            <div class="flex items-center space-x-3 mb-10 mt-2">
+                <div class="text-3xl font-extrabold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">G9</div>
+                <span class="font-bold text-lg text-white" id="nav-title">上銀科技<br>(HIWIN)</span>
+            </div>
+            
+            <!-- 導覽連結 -->
+            <div class="flex flex-col space-y-2 text-base font-medium">
+                <a href="#home" onclick="closeSidebar()" class="px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-cyan-400 transition" data-key="nav-home">首頁</a>
+                <a href="#about" onclick="closeSidebar()" class="px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-cyan-400 transition" data-key="nav-about">公司介紹</a>
+                <a href="#market" onclick="closeSidebar()" class="px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-cyan-400 transition" data-key="nav-market">市場與資源</a>
+                <a href="#quiz" onclick="closeSidebar()" class="px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-cyan-400 transition" data-key="nav-quiz">互動測驗</a>
+                <a href="#team" onclick="closeSidebar()" class="px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-cyan-400 transition" data-key="nav-team">團隊與成員</a>
+                <a href="#references" onclick="closeSidebar()" class="px-4 py-3 rounded-lg text-slate-300 hover:bg-slate-700 hover:text-cyan-400 transition flex items-center" data-key="nav-ref">
+                    <i class="fas fa-link mr-2 text-sm"></i> 引用資料
+                </a>
+            </div>
+        </div>
+
+        <!-- 底部控制面板 (語言、語音) -->
+        <div class="p-6 border-t border-slate-700">
+            <div class="flex items-center justify-around">
+                <button onclick="toggleSpeech()" class="p-3 bg-slate-900 rounded-full text-slate-400 hover:text-cyan-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition">
+                    <i class="fas fa-volume-up" id="voice-icon"></i>
+                </button>
+                <button onclick="toggleLanguage()" class="flex items-center space-x-2 p-3 bg-slate-900 rounded-full text-slate-400 hover:text-cyan-400 hover:shadow-[0_0_15px_rgba(34,211,238,0.4)] transition">
+                    <i class="fas fa-globe"></i>
+                    <span class="text-sm font-bold" id="lang-btn">EN</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主要內容區塊 -->
+    <main class="w-full md:ml-64 min-h-screen relative overflow-x-hidden">
+        
+        <!-- 首頁 -->
+        <section id="home" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 flex flex-col items-center justify-center min-h-screen text-center px-4">
+            <!-- 背景光暈裝飾 -->
+            <div class="absolute top-1/4 left-1/2 -translate-x-1/2 w-96 h-96 bg-cyan-500/20 rounded-full blur-[100px] pointer-events-none"></div>
+            
+            <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent z-10" id="hero-title">上銀科技 (HIWIN)</h1>
+            <p class="text-xl lg:text-2xl text-slate-300 mb-10 max-w-2xl mx-auto z-10" id="hero-subtitle">國際策略管理 Term Project</p>
+            <a href="#about" class="inline-flex items-center px-8 py-4 text-slate-900 bg-cyan-400 font-bold rounded-full shadow-[0_0_20px_rgba(34,211,238,0.4)] hover:bg-cyan-300 hover:shadow-[0_0_30px_rgba(34,211,238,0.6)] transition z-10">
+                <span data-key="hero-scroll">探索更多</span>
+                <i class="fas fa-arrow-down ml-3"></i>
+            </a>
+        </section>
+
+        <!-- 公司介紹 -->
+        <section id="about" class="py-24 px-4 max-w-6xl mx-auto scroll-mt-10 border-t border-slate-800">
+            <h2 class="text-3xl font-bold mb-12 text-center text-white" data-key="about-title">公司介紹</h2>
+            <div class="grid md:grid-cols-3 gap-8 text-center">
+                <div class="p-8 rounded-2xl bg-slate-800 shadow-xl border border-slate-700 hover:border-cyan-400/50 transition">
+                    <div class="w-14 h-14 mx-auto bg-slate-700 rounded-full flex items-center justify-center mb-6 text-cyan-400 text-2xl">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white" data-key="about-history">歷史沿革</h3>
+                    <p class="text-slate-400" data-key="about-history-text">請填入上銀科技之發展歷史與重要里程碑內容。</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-slate-800 shadow-xl border border-slate-700 hover:border-cyan-400/50 transition">
+                    <div class="w-14 h-14 mx-auto bg-slate-700 rounded-full flex items-center justify-center mb-6 text-blue-400 text-2xl">
+                        <i class="fas fa-sitemap"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white" data-key="about-structure">組織架構</h3>
+                    <p class="text-slate-400" data-key="about-structure-text">請填入上銀科技之事業部與功能層級單位架構內容。</p>
+                </div>
+                <div class="p-8 rounded-2xl bg-slate-800 shadow-xl border border-slate-700 hover:border-cyan-400/50 transition">
+                    <div class="w-14 h-14 mx-auto bg-slate-700 rounded-full flex items-center justify-center mb-6 text-indigo-400 text-2xl">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-4 text-white" data-key="about-finance">財務資訊</h3>
+                    <p class="text-slate-400" data-key="about-finance-text">請填入上銀科技近年之財務數據分析內容。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 市場與資源 -->
+        <section id="market" class="py-24 bg-slate-900 px-4 scroll-mt-10 border-t border-slate-800 relative">
+            <div class="max-w-6xl mx-auto z-10 relative">
+                <h2 class="text-3xl font-bold mb-12 text-center text-white" data-key="market-title">市場分析與資源評價</h2>
+                <div class="grid md:grid-cols-3 gap-8">
+                    <!-- 卡片 1 -->
+                    <div class="flip-card h-64 w-full">
+                        <div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d cursor-pointer">
+                            <div class="absolute w-full h-full backface-hidden flex flex-col items-center justify-center bg-slate-800 border border-slate-700 rounded-2xl shadow-lg">
+                                <i class="fas fa-industry text-4xl text-cyan-400 mb-4"></i>
+                                <h4 class="text-2xl font-bold text-white" data-key="card-1-f">有形資源</h4>
+                            </div>
+                            <div class="absolute w-full h-full backface-hidden rotate-y-180 flex items-center justify-center bg-gradient-to-br from-cyan-600 to-blue-600 text-white rounded-2xl shadow-lg p-8 text-center border border-cyan-400/30">
+                                <p data-key="card-1-b">請根據個案分析填入上銀科技之有形資源內容。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 卡片 2 -->
+                    <div class="flip-card h-64 w-full">
+                        <div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d cursor-pointer">
+                            <div class="absolute w-full h-full backface-hidden flex flex-col items-center justify-center bg-slate-800 border border-slate-700 rounded-2xl shadow-lg">
+                                <i class="fas fa-lightbulb text-4xl text-cyan-400 mb-4"></i>
+                                <h4 class="text-2xl font-bold text-white" data-key="card-2-f">無形資源</h4>
+                            </div>
+                            <div class="absolute w-full h-full backface-hidden rotate-y-180 flex items-center justify-center bg-gradient-to-br from-cyan-600 to-blue-600 text-white rounded-2xl shadow-lg p-8 text-center border border-cyan-400/30">
+                                <p data-key="card-2-b">請根據個案分析填入上銀科技之無形資源內容。</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- 卡片 3 -->
+                    <div class="flip-card h-64 w-full">
+                        <div class="flip-card-inner relative w-full h-full transition-transform duration-700 transform-style-3d cursor-pointer">
+                            <div class="absolute w-full h-full backface-hidden flex flex-col items-center justify-center bg-slate-800 border border-slate-700 rounded-2xl shadow-lg">
+                                <i class="fas fa-users text-4xl text-cyan-400 mb-4"></i>
+                                <h4 class="text-2xl font-bold text-white" data-key="card-3-f">人力資源</h4>
+                            </div>
+                            <div class="absolute w-full h-full backface-hidden rotate-y-180 flex items-center justify-center bg-gradient-to-br from-cyan-600 to-blue-600 text-white rounded-2xl shadow-lg p-8 text-center border border-cyan-400/30">
+                                <p data-key="card-3-b">請根據個案分析填入上銀科技之人力資源內容。</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 互動測驗 -->
+        <section id="quiz" class="py-24 bg-slate-900 px-4 scroll-mt-10 border-t border-slate-800 text-center">
+            <div class="max-w-3xl mx-auto bg-slate-800 p-10 rounded-3xl shadow-2xl border border-slate-700">
+                <div class="w-16 h-16 mx-auto bg-cyan-500/10 rounded-full flex items-center justify-center mb-6">
+                    <i class="fas fa-gamepad text-3xl text-cyan-400"></i>
+                </div>
+                <h2 class="text-2xl font-bold mb-8 text-white" data-key="quiz-title">互動小測驗</h2>
+                <div id="quiz-container">
+                    <p class="mb-8 font-medium text-lg text-slate-200" id="question-text" data-key="quiz-q">上銀科技 (HIWIN) 創立於哪一年？</p>
+                    <div class="grid grid-cols-1 gap-4" id="options-container">
+                        <button onclick="checkAnswer(0)" class="w-full py-4 rounded-xl border border-slate-600 bg-slate-900 text-slate-300 hover:border-cyan-400 hover:text-cyan-400 transition font-medium">1989</button>
+                        <button onclick="checkAnswer(1)" class="w-full py-4 rounded-xl border border-slate-600 bg-slate-900 text-slate-300 hover:border-cyan-400 hover:text-cyan-400 transition font-medium">1999</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 小組成員 (依指示更新) -->
+        <section id="team" class="py-24 px-4 max-w-6xl mx-auto scroll-mt-10 border-t border-slate-800">
+            <h2 class="text-3xl font-bold mb-12 text-center text-white" data-key="team-title">G9 小組成員</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- 成員 1 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 flex items-center space-x-5 hover:-translate-y-1 transition duration-300">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">1</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white">王奕翔</h4>
+                        <p class="text-sm font-medium text-cyan-400">教政三</p>
+                    </div>
+                </div>
+                <!-- 成員 2 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 flex items-center space-x-5 hover:-translate-y-1 transition duration-300">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">2</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white">林振宸</h4>
+                        <p class="text-sm font-medium text-cyan-400">管學三</p>
+                    </div>
+                </div>
+                <!-- 成員 3 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 flex items-center space-x-5 hover:-translate-y-1 transition duration-300">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">3</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white">廖翊辰</h4>
+                        <p class="text-sm font-medium text-cyan-400">管學三</p>
+                    </div>
+                </div>
+                <!-- 成員 4 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 flex items-center space-x-5 hover:-translate-y-1 transition duration-300">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">4</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white">賴瑞逢</h4>
+                        <p class="text-sm font-medium text-cyan-400">國企三</p>
+                    </div>
+                </div>
+                <!-- 成員 5 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 flex items-center space-x-5 hover:-translate-y-1 transition duration-300">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">5</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white">楊勛仲</h4>
+                        <p class="text-sm font-medium text-cyan-400">管學三</p>
+                    </div>
+                </div>
+                <!-- 成員 6 -->
+                <div class="bg-slate-800 p-6 rounded-2xl shadow-lg border border-slate-700 flex items-center space-x-5 hover:-translate-y-1 transition duration-300">
+                    <div class="w-14 h-14 bg-gradient-to-br from-cyan-400 to-blue-600 text-white rounded-full flex items-center justify-center font-bold text-xl shadow-lg">6</div>
+                    <div>
+                        <h4 class="text-xl font-bold text-white">吳易儒</h4>
+                        <p class="text-sm font-medium text-cyan-400">管學三</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 引用資料 (新增區塊) -->
+        <section id="references" class="py-24 bg-slate-900 px-4 scroll-mt-10 border-t border-slate-800 text-center">
+            <div class="max-w-4xl mx-auto">
+                <div class="inline-flex items-center justify-center mb-6">
+                    <i class="fas fa-link text-3xl text-cyan-400 mr-3"></i>
+                    <h2 class="text-3xl font-bold text-white" data-key="ref-title">引用資料</h2>
+                </div>
+                <div class="bg-slate-800 p-8 rounded-2xl border border-slate-700 shadow-xl mt-6">
+                    <p class="text-slate-400 mb-4" data-key="ref-desc">本網頁之介面風格與設計概念，部分參考自以下競賽冠軍網站：</p>
+                    <a href="https://jeremywang0121.github.io/CDPS_Frst-Place-in-114_webpage-competition/" target="_blank" class="inline-block px-6 py-3 bg-slate-900 border border-slate-600 text-cyan-400 rounded-lg hover:border-cyan-400 hover:text-cyan-300 transition duration-300 break-all w-full md:w-auto text-sm font-mono">
+                        https://jeremywang0121.github.io/CDPS_Frst-Place-in-114_webpage-competition/
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 頁尾 -->
+        <footer class="py-10 text-center bg-slate-950 border-t border-slate-800 text-sm text-slate-500">
+            <p id="footer-text">1142 國際策略管理 | 授課教師：梅筱珍 | 助教：戴子然、王毓翰</p>
+            <p class="mt-2 text-slate-600 text-xs">Design inspired by 114 Webpage Competition 1st Place Winner</p>
+        </footer>
+
+    </main>
+
+    <script>
+        let currentLang = 'tw';
+        let isSpeaking = false;
+
+        // 手機版側邊欄開關邏輯
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            if (sidebar.classList.contains('-translate-x-full')) {
+                sidebar.classList.remove('-translate-x-full');
+            } else {
+                sidebar.classList.add('-translate-x-full');
+            }
+        }
+        
+        // 點擊連結後自動收合（針對手機版）
+        function closeSidebar() {
+            if (window.innerWidth < 768) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+            }
+        }
+
+        const translations = {
+            tw: {
+                "nav-home": "首頁", "nav-about": "公司介紹", "nav-market": "市場與資源", "nav-quiz": "互動測驗", "nav-team": "團隊與成員", "nav-ref": "引用資料",
+                "hero-title": "上銀科技 (HIWIN)", "hero-subtitle": "國際策略管理 Term Project", "hero-scroll": "探索更多",
+                "about-title": "公司介紹", "about-history": "歷史沿革", "about-history-text": "請填入上銀科技之發展歷史與重要里程碑內容。",
+                "about-structure": "組織架構", "about-structure-text": "請填入上銀科技之事業部與功能層級單位架構內容。",
+                "about-finance": "財務資訊", "about-finance-text": "請填入上銀科技近年之財務數據分析內容。",
+                "market-title": "市場分析與資源評價",
+                "card-1-f": "有形資源", "card-1-b": "請根據個案分析填入內容。",
+                "card-2-f": "無形資源", "card-2-b": "請根據個案分析填入內容。",
+                "card-3-f": "人力資源", "card-3-b": "請根據個案分析填入內容。",
+                "quiz-title": "互動小測驗", "quiz-q": "上銀科技 (HIWIN) 創立於哪一年？", "team-title": "G9 小組成員",
+                "ref-title": "引用資料", "ref-desc": "本網頁之介面風格與設計概念，部分參考自以下競賽冠軍網站：",
+                "footer-text": "1142 國際策略管理 | 授課教師：梅筱珍 | 助教：戴子然、王毓翰"
+            },
+            en: {
+                "nav-home": "Home", "nav-about": "About", "nav-market": "Market", "nav-quiz": "Quiz", "nav-team": "Team", "nav-ref": "References",
+                "hero-title": "HIWIN Technologies", "hero-subtitle": "International Strategic Management Term Project", "hero-scroll": "Explore",
+                "about-title": "About Us", "about-history": "History", "about-history-text": "Please fill in the history and milestones of HIWIN.",
+                "about-structure": "Organization", "about-structure-text": "Please fill in the organizational structure of HIWIN.",
+                "about-finance": "Financials", "about-finance-text": "Please fill in the financial analysis of HIWIN.",
+                "market-title": "Market & Resources",
+                "card-1-f": "Tangible", "card-1-b": "Please fill in the content based on case analysis.",
+                "card-2-f": "Intangible", "card-2-b": "Please fill in the content based on case analysis.",
+                "card-3-f": "Human", "card-3-b": "Please fill in the content based on case analysis.",
+                "quiz-title": "Interactive Quiz", "quiz-q": "What year was HIWIN founded?", "team-title": "Group G9 Members",
+                "ref-title": "References", "ref-desc": "The UI style and design concept of this webpage are partially inspired by the following champion site:",
+                "footer-text": "1142 Strategic Management | Instructor: Hsiao-Chen Mei"
+            }
+        };
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'tw' ? 'en' : 'tw';
+            document.getElementById('lang-btn').innerText = currentLang === 'tw' ? 'EN' : 'TW';
+            document.getElementById('hero-title').innerText = translations[currentLang]["hero-title"];
+            document.getElementById('hero-subtitle').innerText = translations[currentLang]["hero-subtitle"];
+            
+            // 處理 Navbar Title 的換行
+            document.getElementById('nav-title').innerHTML = currentLang === 'tw' ? '上銀科技<br>(HIWIN)' : 'HIWIN<br>Technologies';
+            
+            document.querySelectorAll('[data-key]').forEach(el => {
+                const key = el.getAttribute('data-key');
+                if(translations[currentLang][key]) {
+                    // 若是包含 icon 的特定元素，需要保留 HTML 結構
+                    if(key === 'nav-ref' && currentLang === 'tw') el.innerHTML = '<i class="fas fa-link mr-2 text-sm"></i> 引用資料';
+                    else if (key === 'nav-ref' && currentLang === 'en') el.innerHTML = '<i class="fas fa-link mr-2 text-sm"></i> References';
+                    else el.innerText = translations[currentLang][key];
+                }
+            });
+        }
+
+        const synth = window.speechSynthesis;
+        function toggleSpeech() {
+            if (synth.speaking) {
+                synth.cancel();
+                isSpeaking = false;
+                document.getElementById('voice-icon').classList.replace('fa-volume-mute', 'fa-volume-up');
+                return;
+            }
+            const text = document.getElementById('hero-title').innerText + ". " + document.getElementById('hero-subtitle').innerText;
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = currentLang === 'tw' ? 'zh-TW' : 'en-GB';
+            utter.onend = () => {
+                isSpeaking = false;
+                document.getElementById('voice-icon').classList.replace('fa-volume-mute', 'fa-volume-up');
+            };
+            synth.speak(utter);
+            isSpeaking = true;
+            document.getElementById('voice-icon').classList.replace('fa-volume-up', 'fa-volume-mute');
+        }
+
+        function checkAnswer(idx) {
+            const container = document.getElementById('quiz-container');
+            if(idx === 0) {
+                container.innerHTML = `<p class='text-green-400 font-bold text-2xl mb-6'>答對了！ Correct!</p><button onclick="resetQuiz()" class="px-8 py-3 bg-cyan-400 text-slate-900 font-bold rounded-full shadow-[0_0_15px_rgba(34,211,238,0.4)] hover:bg-cyan-300 transition">重來 Reset</button>`;
+            } else {
+                container.innerHTML = `<p class='text-red-400 font-bold text-2xl mb-6'>答錯了！ Wrong!</p><button onclick="resetQuiz()" class="px-8 py-3 bg-cyan-400 text-slate-900 font-bold rounded-full shadow-[0_0_15px_rgba(34,211,238,0.4)] hover:bg-cyan-300 transition">重來 Reset</button>`;
+            }
+        }
+
+        function resetQuiz() {
+            const container = document.getElementById('quiz-container');
+            const qText = translations[currentLang]["quiz-q"];
+            container.innerHTML = `
+                <p class="mb-8 font-medium text-lg text-slate-200" id="question-text" data-key="quiz-q">${qText}</p>
+                <div class="grid grid-cols-1 gap-4" id="options-container">
+                    <button onclick="checkAnswer(0)" class="w-full py-4 rounded-xl border border-slate-600 bg-slate-900 text-slate-300 hover:border-cyan-400 hover:text-cyan-400 transition font-medium">1989</button>
+                    <button onclick="checkAnswer(1)" class="w-full py-4 rounded-xl border border-slate-600 bg-slate-900 text-slate-300 hover:border-cyan-400 hover:text-cyan-400 transition font-medium">1999</button>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
